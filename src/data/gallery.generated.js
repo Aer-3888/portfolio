@@ -278,4 +278,37 @@ export const generatedPhotos = [
     height: 1333,
     exif: {"camera":"Canon EOS 4000D","lens":"EF-S18-55mm f/3.5-5.6 III","focal":"39mm","aperture":"f/5.6","shutter":"1/30","iso":3200,"taken":"2024-07-28"},
   },
+  {
+    name: "stockholm-quay",
+    src: {
+      thumb: `${base}images/optimized/Gallery/stockholm-quay-400.webp`,
+      mid: `${base}images/optimized/Gallery/stockholm-quay-1200.webp`,
+      full: `${base}images/optimized/Gallery/stockholm-quay-2000.webp`,
+    },
+    width: 1500,
+    height: 2000,
+    exif: {"camera":"samsung Galaxy S26 Ultra","lens":"","focal":"7mm","aperture":"f/2.4","shutter":"1/6000","iso":50,"taken":"2026-11-07"},
+  },
+  {
+    name: "terminal-roof",
+    src: {
+      thumb: `${base}images/optimized/Gallery/terminal-roof-400.webp`,
+      mid: `${base}images/optimized/Gallery/terminal-roof-1200.webp`,
+      full: `${base}images/optimized/Gallery/terminal-roof-2000.webp`,
+    },
+    width: 1500,
+    height: 2000,
+    exif: {"camera":"samsung Galaxy S26 Ultra","lens":"Galaxy S26 Ultra Super telephoto lens 18.600mm f/2.90","focal":"19mm","aperture":"f/2.9","shutter":"1/100","iso":400,"taken":"2026-10-30"},
+  },
+  {
+    name: "waterfront-at-sunset",
+    src: {
+      thumb: `${base}images/optimized/Gallery/waterfront-at-sunset-400.webp`,
+      mid: `${base}images/optimized/Gallery/waterfront-at-sunset-1200.webp`,
+      full: `${base}images/optimized/Gallery/waterfront-at-sunset-2000.webp`,
+    },
+    width: 2000,
+    height: 1500,
+    exif: {"camera":"samsung Galaxy S26 Ultra","lens":"","focal":"7mm","aperture":"f/2.4","shutter":"1/120","iso":32,"taken":"2026-10-30"},
+  },
 ];

@@ -1,14 +1,12 @@
 {
-  "headlineLine1": "No contact form.",
-  "headlineLine2": "Just email me.",
-  "intro": "For work, an idea, or a question. If it needs more than an email, we can figure that out after.",
+  "heading": "Contact",
   "copy": "Copy email",
   "copied": "Copied",
   "copiedHint": "Ready to paste.",
   "copyHint": "Or click the address to open your mail app.",
   "location": "Rennes, France",
   "localTime": "{{time}} local time",
-  "availability": "Looking for a summer 2027 internship.",
+  "availability": "I’m available full-time from June through August 2027 for a software engineering or applied ML internship.",
   "socialAria": "Social links",
   "arcade": {
     "title": "Reaction test",

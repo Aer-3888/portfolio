@@ -49,28 +49,18 @@ function ProjectGallery({ projects = [], onSelect }) {
         variants={headerSequence}
         initial={prefersReduced ? false : "hidden"}
         animate={prefersReduced || entranceReady ? "visible" : "hidden"}
-        className="mb-20 grid gap-10 border-b border-ink/20 pb-14 md:mb-28 md:grid-cols-12 md:items-end md:pb-20"
+        className="mb-14 flex flex-wrap items-end justify-between gap-5 border-b border-rule pb-7 md:mb-20 md:pb-10"
       >
-        <h1 className="max-w-5xl font-serif text-[clamp(4.5rem,10vw,10rem)] leading-[0.76] tracking-[-0.045em] md:col-span-9">
+        <h1 className="font-display text-[clamp(4.5rem,10vw,10rem)] leading-[0.9] tracking-[-0.03em]">
           <span className="block overflow-hidden pb-[0.08em]">
             <motion.span variants={lineReveal} className="block">
-              {t("page.heading1")}
-            </motion.span>
-          </span>
-          <span className="block overflow-hidden pb-[0.08em]">
-            <motion.span variants={lineReveal} className="block">
-              {t("page.heading2")}
+              {t("page.heading")}
             </motion.span>
           </span>
         </h1>
-        <motion.div variants={riseIn} className="md:col-span-3 md:pb-2">
-          <p className="max-w-sm text-sm leading-relaxed text-ink/60 md:text-base">
-            {t("page.intro")}
-          </p>
-          <p className="mt-5 text-xs text-ink/40">
-            {t("page.count", { count: projects.length })}
-          </p>
-        </motion.div>
+        <motion.p variants={riseIn} className="pb-1 text-caption text-ash">
+          {t("page.count", { count: projects.length })}
+        </motion.p>
       </motion.header>
 
       <div className="grid grid-cols-1 gap-x-8 gap-y-20 md:grid-cols-12 md:gap-y-28">
@@ -78,16 +68,6 @@ function ProjectGallery({ projects = [], onSelect }) {
           <ProjectGalleryCard key={project.id} project={project} index={i} onSelect={onSelect} />
         ))}
       </div>
-
-      <motion.p
-        initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-        whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.65, ease }}
-        className="mt-28 border-t border-ink/20 pt-8 text-sm text-ink/45 md:mt-40"
-      >
-        {t("page.footer")}
-      </motion.p>
     </main>
   );
 }

@@ -85,6 +85,12 @@ describe("PageNav — desktop", () => {
     expect(screen.getByText("Photos")).toBeInTheDocument();
   });
 
+  it("keeps the labeled destinations instead of handing them to a floating menu", () => {
+    renderNav({ currentPath: "/" });
+    expect(screen.getByRole("button", { name: "Contact" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "menu" })).not.toBeInTheDocument();
+  });
+
   it("keeps the wordmark on pages without scroll takeover", () => {
     renderWithI18n(<PageNav />);
     expect(screen.getByText("Théo Phan")).toBeInTheDocument();

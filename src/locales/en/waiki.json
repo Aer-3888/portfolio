@@ -1,0 +1,60 @@
+{
+  "caseStudy": {
+    "summary": "Waiki pairs an app with a physical NFC key to block distracting apps. I led iOS and Android development in a team of three.",
+    "scope": "Flutter · Kotlin · Swift · NFC",
+    "roleTitle": "What I built",
+    "role": "I worked on the Flutter app, native integrations, NFC verification, and session state. I coordinated development with Aurélien Foucher and Lohan Boeglin and handled the releases.",
+    "product": "Choose the apps to block, scan the key, then leave it elsewhere. Scan it again to end the session. Scheduled end times and a limited number of emergency unlocks let you regain access without the key.",
+    "fixTitle": "Fixing the Android VPN",
+    "fixProblem": "The Android VPN kept reading an empty tunnel in a loop. Rapid restarts caused another problem: an older startup could overwrite or stop the next one.",
+    "fixAction": "I switched to blocking reads so the tunnel waits for data. Generation tokens and a lifecycle lock let only the current startup publish shared resources. Older attempts release their own resources.",
+    "tests": "I added a 160-query DNS overload test and Android tests for rapid stop/start cycles. They check that proxy and tunnel threads are released and the final start stays running.",
+    "notes": "Technical details",
+    "platformTitle": "Flutter and native restrictions",
+    "platform": "Flutter shares the interface, with MethodChannels to Kotlin and Swift. Android uses foreground app detection and a local VPN for DNS filtering. iOS uses Screen Time and DeviceActivity. Permissions and lifecycle tests are specific to each platform.",
+    "nfcTitle": "Checking a scan",
+    "nfc": "Native NFC code passes the tag response to Flutter, which sends its identity, counter, and authentication value to an HTTP service before updating the session. Invalid responses, network errors, and unreadable tags each have their own handling.",
+    "nfcLimit": "A fallback lets users recover when the network prevents verification, with different guarantees from an online check.",
+    "nextTitle": "Waiki+",
+    "next": "I'm also building Waiki+, a parental app in Expo with a Go API. It uses OpenAPI contracts, PostgreSQL and Redis, with Prometheus monitoring and point-in-time backups in Cloudflare R2.",
+    "outcomeTitle": "Published on iOS and Android",
+    "outcome": "2,000+ physical keys sold as of November 2026, based on project figures.",
+    "contact": "Get in touch",
+    "screenshot": "The app's home screen.",
+    "evidence": "Android changes and regression tests, September 2026."
+  },
+  "navigation": {
+    "back": "All projects",
+    "label": "Waiki case study sections"
+  },
+  "links": {
+    "website": "Product website",
+    "ios": "App Store",
+    "android": "Google Play",
+    "guide": "Read the product guide"
+  },
+  "hero": {
+    "photoAlt": "The wooden Waiki NFC key, photographed on a table",
+    "photoCaption": "Photo by me.",
+    "facts": [
+      {
+        "label": "My role",
+        "value": "Founding Engineer & Tech Lead"
+      },
+      {
+        "label": "Engineering team",
+        "value": "3 people"
+      },
+      {
+        "label": "Period",
+        "value": "2025 to present"
+      }
+    ]
+  },
+  "product": {
+    "screenAlt": "Waiki app home screen with the NFC scan action, focus profile, continuous and Pomodoro modes, and rules, statistics and profile navigation"
+  },
+  "next": {
+    "status": "In development"
+  }
+}

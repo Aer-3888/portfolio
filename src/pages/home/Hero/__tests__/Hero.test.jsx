@@ -38,7 +38,7 @@ describe("Hero", () => {
     await i18n.changeLanguage("fr");
     renderWithI18n(<Hero />, { route: "/fr" });
 
-    expect(screen.getByText(/Étudiant en informatique à l’INSA Rennes/)).toBeInTheDocument();
+    expect(screen.getByText(/J’étudie l’informatique à l’INSA Rennes/)).toBeInTheDocument();
     expect(screen.getByText("Un stage pour l’été 2027")).toBeInTheDocument();
   });
 });

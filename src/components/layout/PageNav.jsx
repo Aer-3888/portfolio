@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback, memo } from "react";
 import { useTranslation } from "react-i18next";
-import { motion, useTransform, useMotionValue, useScroll, AnimatePresence } from "framer-motion";
+import { motion, useTransform, useMotionValue, AnimatePresence } from "framer-motion";
 import useLocalizedNavigate from "../../i18n/useLocalizedNavigate";
 import NavButtons from "../NavButtons";
 import LiquidMenu from "./LiquidMenu";
@@ -27,26 +27,17 @@ export default function PageNav({ currentPath, scrollYProgress, isHidden = false
   const navigate = useLocalizedNavigate();
   const { t } = useTranslation();
   const isDesktop = useMediaQuery("(min-width: 768px)");
-  const isHomeLight = currentPath === "/";
   const mobileNavVisible = useMobileNavVisible();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const staticProgress = useMotionValue(0);
   const progress = scrollYProgress ?? staticProgress;
-  const { scrollY } = useScroll();
 
-  // Pages with scroll progress hand navigation over to the floating blob.
-  const hasBlobTakeover = Boolean(scrollYProgress);
-
-  // A pixel threshold keeps the handover consistent across page lengths.
-  const TOP_THRESHOLD = 48;
-
-  const navOpacity = useTransform(scrollY, [0, TOP_THRESHOLD], [1, 0]);
-  const menuOpacity = useTransform(scrollY, [TOP_THRESHOLD, TOP_THRESHOLD + 62], [0, 1]);
-  const navPointerEvents = useTransform(scrollY, (v) => (v > TOP_THRESHOLD ? "none" : "auto"));
-  const menuPointerEvents = useTransform(scrollY, (v) => (v > TOP_THRESHOLD ? "auto" : "none"));
-
-  const barBackground = useTransform(progress, [0, 0.02], ["rgba(246,245,241,0)", "rgba(246,245,241,0.94)"]);
+  const barBackground = useTransform(
+    progress,
+    [0, 0.02],
+    ["rgba(246,245,241,0)", "rgba(246,245,241,0.94)"]
+  );
   const barBlur = useTransform(progress, [0, 0.02], ["blur(0px)", "blur(12px)"]);
   const barBorder = useTransform(
     progress,
@@ -82,6 +73,7 @@ export default function PageNav({ currentPath, scrollYProgress, isHidden = false
         onClick: () => handleNavigate("/gallery"),
       },
       { label: t("nav.about"), path: "/#about", onClick: () => handleNavigate("/", "about") },
+      { label: t("nav.contact"), path: "/contact", onClick: () => handleNavigate("/contact") },
     ],
     [handleNavigate, t]
   );
@@ -111,14 +103,7 @@ export default function PageNav({ currentPath, scrollYProgress, isHidden = false
     <>
       {isDesktop ? (
         <>
-          <motion.header
-            style={
-              hasBlobTakeover
-                ? { opacity: navOpacity, pointerEvents: navPointerEvents }
-                : undefined
-            }
-            className="fixed inset-x-0 top-0 z-[1200] border-b border-rule bg-ground/95 px-6 py-6 backdrop-blur-md md:px-10"
-          >
+          <motion.header className="fixed inset-x-0 top-0 z-[1200] border-b border-rule bg-ground/95 px-6 py-6 backdrop-blur-md md:px-10">
             <div className="mx-auto flex max-w-[100rem] items-center justify-between gap-8">
               <Branding onClick={handleNavigateHome} />
               <NavButtons
@@ -131,41 +116,6 @@ export default function PageNav({ currentPath, scrollYProgress, isHidden = false
               />
             </div>
           </motion.header>
-
-          {hasBlobTakeover && (
-            <motion.div
-              style={{ opacity: menuOpacity, pointerEvents: menuPointerEvents }}
-              className="fixed right-8 top-6 z-[1200] md:right-10"
-            >
-              <AnimatePresence mode="wait">
-                {!isMenuOpen && (
-                  <motion.div
-                    key="desktop-menu"
-                    initial={{ opacity: 0, scale: 0.5, filter: "blur(10px)" }}
-                    animate={{
-                      opacity: 1,
-                      scale: 1,
-                      filter: "blur(0px)",
-                      transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
-                    }}
-                    exit={{
-                      opacity: 0,
-                      scale: 0.5,
-                      filter: "blur(10px)",
-                      transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
-                    }}
-                  >
-                    <LiquidMenu
-                      isOpen={isMenuOpen}
-                      toggle={() => setIsMenuOpen((v) => !v)}
-                      blobColor={isHomeLight ? palette.accent : palette.paper}
-                      lineColor={isHomeLight ? palette.ground : palette.ink}
-                    />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          )}
         </>
       ) : (
         <motion.div

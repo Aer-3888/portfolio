@@ -7,14 +7,25 @@ import ContactPage from "./pages/Contact/ContactPage";
 import ProjectsPage from "./pages/Projects/ProjectsPage";
 import GalleryPage from "./pages/Gallery/GalleryPage";
 import PhotoPage from "./pages/Gallery/PhotoPage";
+import WaikiPage from "./pages/Projects/WaikiPage";
+import ProjectCaseStudyPage from "./pages/Projects/ProjectCaseStudyPage";
+import { getLangFromPath, localizePath } from "./i18n/localizePath";
+
+function WaikiRedirect() {
+  const { pathname } = useLocation();
+  return <Navigate to={localizePath("/projects/waiki", getLangFromPath(pathname))} replace />;
+}
 
 function PageRoutes() {
   return (
     <>
       <Route index element={<HomePage />} />
+      <Route path="preview/waiki/:variant" element={<WaikiRedirect />} />
       <Route path="contact" element={<ContactPage />} />
       <Route path="projects" element={<ProjectsPage />} />
-      <Route path="projects/:id" element={<ProjectsPage />} />
+      <Route path="projects/waiki" element={<WaikiPage />} />
+      <Route path="projects/01" element={<WaikiRedirect />} />
+      <Route path="projects/:id" element={<ProjectCaseStudyPage />} />
       <Route path="gallery" element={<GalleryPage />} />
       <Route path="gallery/:slug" element={<PhotoPage />} />
     </>
@@ -25,17 +36,17 @@ function PageRoutes() {
  * What counts as "a different page" for transition purposes.
  *
  * The language prefix is dropped so switching between / and /fr swaps copy in
- * place instead of replaying a full page transition. Project deep links
- * collapse onto /projects because the gallery drives selection from state, not
- * navigation, so /projects/:id is the same page arrived at by a shared URL.
- *
- * /gallery/:slug must NOT collapse the same way. A photo is its own page, so
- * collapsing it would leave GalleryPage mounted instead of PhotoPage.
+ * place instead of replaying a full page transition. Each project and photo
+ * has its own page and transition key.
  */
 function routeKey(pathname) {
   const withoutLang = pathname.replace(/^\/fr(?=\/|$)/, "") || "/";
 
-  return withoutLang.replace(/^\/projects\/.+/, "/projects");
+  if (withoutLang === "/projects/waiki" || withoutLang === "/projects/01") {
+    return "/projects/waiki";
+  }
+
+  return withoutLang;
 }
 
 function App() {

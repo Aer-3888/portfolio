@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
+import { getLangFromPath, localizePath } from "../../i18n/localizePath";
 import { formatCaptureDate } from "./galleryPhotos";
 
 // Rendered width per weight. Keep in sync with the grid in GalleryPage.
@@ -26,6 +27,7 @@ const IMAGE_CLASS = {
 
 export default function GalleryFrame({ photo }) {
   const { i18n } = useTranslation("gallery");
+  const { pathname } = useLocation();
   const prefersReducedMotion = useReducedMotion();
   const { exif } = photo;
 
@@ -45,7 +47,10 @@ export default function GalleryFrame({ photo }) {
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
     >
-      <Link to={`/gallery/${photo.slug}`} className="group block">
+      <Link
+        to={localizePath(`/gallery/${photo.slug}`, getLangFromPath(pathname))}
+        className="group block"
+      >
         {/* 400px is contact sheet only, too soft for a frame at any size. */}
         <img
           src={photo.src.full}

@@ -1,10 +1,10 @@
 {
   "hero": {
-    "identity": "Computer science student at INSA Rennes. I build mobile apps and computer vision models.",
+    "identity": "I study computer science at INSA Rennes. I lead development at Waiki and work on computer vision projects.",
     "facts": [
       {
-        "label": "Shipped",
-        "value": "Waiki, on iOS and Android, 1,425+ units sold"
+        "label": "Waiki",
+        "value": "On iOS and Android · 2,000+ keys sold"
       },
       {
         "label": "Looking for",
@@ -20,99 +20,89 @@
     "ctaWork": "View projects",
     "ctaCv": "Download CV"
   },
-  "status": {
-    "eyebrow": "How I work",
-    "headline": "I like figuring out why something fails, then trying to make it work.",
-    "principles": [
-      {
-        "title": "Start with the parts",
-        "text": "Sometimes I rebuild what a library could do, once, so I understand what is happening underneath."
-      },
-      {
-        "title": "Test on the mess",
-        "text": "Real phones, imperfect photos, and bad networks are where the useful problems begin."
-      },
-      {
-        "title": "Keep the evidence",
-        "text": "A working demo is a start. I want to know what changed and whether the fix holds."
-      }
-    ]
-  },
   "experience": {
-    "eyebrow": "How I got here",
-    "headline": "A path, not a checklist.",
-    "intro": "Each step made the next question a little more ambitious, and a little closer to the physical world.",
+    "headline": "Experience & education",
     "moments": [
       {
-        "year": "2023",
-        "title": "IUT Nantes",
-        "detail": "Learning to make applications hold together."
-      },
-      {
-        "year": "2025",
-        "title": "FPT Telecom",
-        "detail": "Computer vision for fiber-optic defects."
-      },
-      {
-        "year": "2025",
+        "year": "Since November 2025",
         "title": "Waiki",
-        "detail": "A small team, a physical key, and two app stores."
+        "detail": "Founding engineer and tech lead. I lead a team of three and build the Flutter app and Go backend."
       },
       {
-        "year": "2026",
-        "title": "Security and AI",
-        "detail": "CTFs, prompt injection, and systems built to be tested."
+        "year": "Since June 2026",
+        "title": "Gnut06",
+        "detail": "Volunteer backend developer. I added Microsoft sign-in, fixed how accounts are linked to sign-in providers and wrote functional tests for the Symfony app."
       },
       {
-        "year": "Now",
+        "year": "April to June 2025",
+        "title": "FPT Telecom",
+        "detail": "Applied ML internship in Hanoi. I deployed fiber-optic defect detection in a mobile tool for field technicians."
+      },
+      {
+        "year": "October to November 2026",
+        "title": "Linköping University",
+        "detail": "ECIU Challenge. In a team of six, I evaluated U-Net and Cellpose against annotated corneal microscopy images."
+      },
+      {
+        "year": "2025 to 2028",
         "title": "INSA Rennes",
-        "detail": "Computer science, security labs, and new questions."
+        "detail": "Computer science engineering degree with an AI specialization. My research project with IRISA’s LACODAM team looks at what convolutional networks recognize."
+      },
+      {
+        "year": "2023 to 2025",
+        "title": "IUT de Nantes",
+        "detail": "Computer science studies in the BUT programme, with a focus on application development and testing."
       }
     ]
   },
   "projects": {
     "heading": "Selected work",
-    "intro": "A few things I have made and learned from.",
-    "outro": "There are more experiments, useful tools, and ideas that got slightly out of hand.",
     "cta": "See all projects",
     "counter": " · {{current}} / {{total}}",
     "open": "Open {{title}}",
     "storyAria": "Open {{title}} case study",
     "stories": {
-      "01": {
-        "question": "What if self-control had a physical shape?",
-        "note": "I led three students from a stubborn idea to a product people now carry in their pockets.",
-        "result": "Live on iOS + Android · 1,425+ units sold"
-      },
-      "09": {
-        "question": "Could a document quietly hijack an AI?",
-        "note": "Reading about prompt injection felt too comfortable, so I built a vulnerable assistant and attacked it myself."
-      },
       "10": {
-        "question": "What is a neural network hiding from me?",
-        "note": "I built the DQN training loop in Rust and watched the agent slowly teach itself to survive."
+        "note": "I wrote the dodging game and its learning agent in Rust. A web dashboard lets me watch training live.",
+        "result": "Runnable checkpoint on GitHub"
       },
-      "03": {
-        "question": "Can a model cope with the mess outside a lab?",
-        "note": "I compared vision models on imperfect plant photos to find the point where a benchmark becomes genuinely useful.",
-        "result": "mAP@50 0.90 · 85.8% recall"
+      "11": {
+        "note": "For my IRISA research project, I reimplemented parts of Network Dissection to see what individual channels in AlexNet respond to.",
+        "result": "Six public notebooks"
+      },
+      "12": {
+        "note": "I tested how well a model could tell who was speaking when two people talked at once in a meeting.",
+        "evidence": {
+          "value": "4.3 pp",
+          "label": "less diarization error than my clustering baseline on AMI"
+        }
+      },
+      "01": {
+        "note": "I led development of the Flutter app. It blocks selected apps and websites, and you scan a physical NFC key to start or end a focus session.",
+        "evidence": {
+          "value": "2,000+",
+          "label": "keys sold as of November 2026"
+        }
       }
     }
   },
   "hobbies": {
     "heading": "Photography",
-    "body": "Photography makes me slow down and notice geometry, light, and the one detail that changes the frame. It is the opposite of debugging, and somehow the same skill.",
+    "body": "Two photos from Budapest. The gallery includes dates, locations and camera settings.",
     "viewPhotos": "See more photos",
     "galleryAria": "Open photography gallery",
-    "alt1": "A photograph from Théo’s visual diary",
-    "alt2": "A sunset cityscape photographed by Théo",
+    "alt1": "A lit building on the Danube embankment at night, its reflection stretched across the water",
+    "alt2": "The patterned tile roof of Matthias Church in Budapest, with a white stone pinnacle in front",
     "alt3": "A cultural scene photographed by Théo"
   },
   "footer": {
     "location": "Rennes, France",
     "availability": "Summer 2027 internship",
-    "role": "CS engineering @ INSA Rennes",
-    "backToTop": "Back to top"
+    "role": "Computer science at INSA Rennes",
+    "backToTop": "Back to top",
+    "contactHeading": "Summer 2027 internship",
+    "contactBody": "I’m available full-time from June through August 2027 for a software engineering or applied ML internship.",
+    "socialAria": "Social links"
   },
   "gallery": {
     "counter": "Visual Diary · {{index}} of {{total}}"

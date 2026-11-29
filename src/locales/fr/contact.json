@@ -1,14 +1,12 @@
 {
-  "headlineLine1": "Pas de formulaire.",
-  "headlineLine2": "Écris-moi, c’est tout.",
-  "intro": "Pour un projet, une idée ou une question. Si ça demande plus qu’un email, on verra ça après.",
+  "heading": "Contact",
   "copy": "Copier l’email",
   "copied": "Copié",
   "copiedHint": "Prêt à coller.",
   "copyHint": "Ou clique sur l’adresse pour ouvrir ton application mail.",
   "location": "Rennes, France",
   "localTime": "{{time}} heure locale",
-  "availability": "À la recherche d’un stage d’été 2027.",
+  "availability": "Je suis disponible à temps plein de juin à août 2027 pour un stage en développement logiciel ou en machine learning appliqué.",
   "socialAria": "Liens sociaux",
   "arcade": {
     "title": "Test de réflexes",

@@ -43,13 +43,13 @@ export default function Hero({
               <a
                 href={cvUrl}
                 download
-                className="underline decoration-accent-deep decoration-1 underline-offset-8 transition-colors duration-200 ease-site hover:text-accent-deep"
+                className="text-link inline-flex min-h-11 items-center font-medium"
               >
                 {t("hero.ctaCv")}
               </a>
               <Link
                 to={localizePath("/projects", lang)}
-                className="underline decoration-rule-strong decoration-1 underline-offset-8 transition-colors duration-200 ease-site hover:text-accent-deep"
+                className="text-link inline-flex min-h-11 items-center"
               >
                 {t("hero.ctaWork")}
               </Link>

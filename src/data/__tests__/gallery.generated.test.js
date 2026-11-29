@@ -3,7 +3,7 @@ import { generatedPhotos } from "../gallery.generated";
 
 describe("gallery.generated", () => {
   it("has one entry per source photo", () => {
-    expect(generatedPhotos).toHaveLength(25);
+    expect(generatedPhotos).toHaveLength(28);
   });
 
   it("gives every photo three derivative sizes", () => {

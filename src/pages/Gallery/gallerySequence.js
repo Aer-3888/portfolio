@@ -158,9 +158,8 @@ export const sequence = [
     slug: "twin-towers-at-dusk",
     place: "Budapest", // CHECK
     alt: "A twin towered baroque church with green copper domes silhouetted against a dusk sky",
-    weight: "full",
+    weight: "half",
   },
-
   {
     name: "IMG_7026",
     slug: "buda-castle-at-night",
@@ -168,11 +167,19 @@ export const sequence = [
     alt: "Buda Castle floodlit at night, its dome and long wings glowing above the dark hillside",
     weight: "half",
   },
+
   {
     name: "IMG_7048",
     slug: "danube-embankment",
     place: "Budapest", // CHECK
     alt: "A lit neo-Renaissance building on the Danube embankment at night, its reflection stretched across the water",
+    weight: "half",
+  },
+  {
+    name: "waterfront-at-sunset",
+    slug: "waterfront-at-sunset",
+    place: "Sweden",
+    alt: "Two distant spires silhouetted against an orange sky across rippling water",
     weight: "half",
   },
 
@@ -183,6 +190,21 @@ export const sequence = [
     alt: "The astronomical clock face in gold and blue, its dials and zodiac ring set into dark stone",
     weight: "third",
   },
+  {
+    name: "terminal-roof",
+    slug: "terminal-roof",
+    place: "Airport terminal",
+    alt: "Warm lights running along the diagonal beams of a glass terminal roof",
+    weight: "third",
+  },
+  {
+    name: "stockholm-quay",
+    slug: "stockholm-quay",
+    place: "Stockholm",
+    alt: "Sunlight reflecting off a cobbled Stockholm quay, with two silhouettes and café tables in the foreground",
+    weight: "third",
+  },
+
   {
     name: "IMG_6950",
     slug: "clocktower-at-sunset",
@@ -197,12 +219,11 @@ export const sequence = [
     alt: "A stone pylon of the Chain Bridge lit from below at night, strings of lamps running away into the dark",
     weight: "third",
   },
-
   {
     name: "IMG_6652",
     slug: "mozart-monument",
     place: "Burggarten, Vienna",
     alt: "The marble Mozart monument on its carved plinth, lit low against a deep blue sky",
-    weight: "full",
+    weight: "third",
   },
 ];

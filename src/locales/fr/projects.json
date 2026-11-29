@@ -1,10 +1,8 @@
 {
   "page": {
-    "heading1": "Ce que j’ai",
-    "heading2": "construit.",
-    "intro": "Certains sont dans la poche des gens. D’autres existent seulement parce que je voulais comprendre comment ça marche.",
-    "count": "{{count}} projets, 2024-2026",
-    "footer": "C’est tout pour l’instant."
+    "heading": "Projets",
+    "count_one": "{{count}} projet",
+    "count_other": "{{count}} projets"
   },
   "detail": {
     "problem": "Problème",
@@ -21,31 +19,180 @@
     "viewCardAria": "Voir les détails de {{title}}"
   },
   "items": {
+    "10": {
+      "metric": "DQN",
+      "type": "Apprentissage par renforcement",
+      "category": "Personnel",
+      "services": "Apprentissage par renforcement - Rust - Réseaux de neurones",
+      "linkText": "Voir le dépôt",
+      "role": "Projet solo",
+      "description": "Un jeu d'esquive avec un agent DQN que j'ai écrit en Rust. Un tableau de bord web permet de suivre et de piloter son entraînement.",
+      "problem": "Je voulais comprendre l'apprentissage par renforcement en écrivant moi-même le jeu, le réseau de neurones, le buffer de replay et l'agent.",
+      "approach": "L'agent observe l'arène par raycasts et s'entraîne sans afficher le jeu. Rayon parallélise le travail par batch. Axum relie l'entraînement à un tableau de bord React via WebSockets.",
+      "result": "Le projet contient un checkpoint entraîné que l'on peut lancer. Sur la machine de test, j'ai réduit un entraînement de 160 épisodes de 81,818 à 65,664 secondes.",
+      "architecture": [
+        "DQN",
+        "Entraînement parallèle sans affichage (Rayon)",
+        "Tableau de bord en direct via WebSockets"
+      ],
+      "caseStudy": {
+        "status": "Checkpoint et tableau de bord exécutables",
+        "caption": "L'agent dans l'arène d'esquive.",
+        "workHeading": "Écrire l'agent",
+        "resultHeading": "Temps d'entraînement",
+        "notes": [
+          {
+            "title": "Ce qui ralentissait l'entraînement",
+            "text": "L'entraînement par batch prenait le plus de temps. J'ai utilisé Rayon pour accumuler les gradients par worker et évité d'allouer une sortie complète quand seul le maximum était nécessaire. Le programme essaie aussi plusieurs tailles de chunks et garde la plus rapide sur la machine."
+          },
+          {
+            "title": "Les changements annulés",
+            "text": "Deux changements d'allocation et d'échantillonnage donnaient des gains irréguliers, donc je les ai annulés. Le benchmark mesure le temps d'entraînement, pas le score de survie de l'agent."
+          }
+        ],
+        "evidence": "Le journal précise les conditions du test et les changements retenus. Le README et le guide de commandes expliquent comment lancer le checkpoint et le tableau de bord.",
+        "links": [
+          {
+            "label": "Journal de performance",
+            "url": "https://github.com/Aer-3888/iaj_evades/blob/main/PROGRESS.md"
+          },
+          {
+            "label": "Commandes d'exécution",
+            "url": "https://github.com/Aer-3888/iaj_evades/blob/main/COMMANDS.md"
+          }
+        ]
+      }
+    },
+    "11": {
+      "metric": "Six notebooks publics",
+      "type": "Recherche en vision par ordinateur",
+      "category": "Recherche",
+      "services": "Python, PyTorch et Jupyter",
+      "linkText": "Voir les notebooks",
+      "role": "Projet de recherche étudiant, INSA Rennes / IRISA",
+      "description": "J’ai réimplémenté plusieurs étapes de Network Dissection dans six notebooks pour un projet de recherche avec l’équipe LACODAM de l’IRISA.",
+      "problem": "Quand un canal d’un réseau convolutif s’active, à quoi réagit-il dans l’image ? À un objet, à une texture ou à autre chose ?",
+      "approach": "J’ai récupéré les cartes d’activation d’AlexNet avec PyTorch et je les ai comparées aux annotations de Broden. Des exemples simples montrent comment choisir un seuil par canal, aligner la carte sur l’image et mesurer son recouvrement avec le masque d’un concept.",
+      "result": "Les six notebooks détaillent les étapes sur Broden et sur de petits exemples synthétiques, jusqu’au calcul de l’intersection sur l’union à l’échelle du jeu de données. L’expérience complète de l’article reste hors du périmètre.",
+      "architecture": [
+        "Cartes d’activation d’AlexNet",
+        "Seuil par canal",
+        "IoU à l’échelle du jeu de données"
+      ],
+      "caseStudy": {
+        "status": "Notebooks disponibles",
+        "caption": "Deux méthodes d’alignement d’une carte d’activation sur l’image d’entrée.",
+        "imageAlt": "Comparaison d’un redimensionnement simple et d’un alignement par le champ récepteur, avec le centre attendu indiqué",
+        "workHeading": "Observer les réactions d’un canal",
+        "resultHeading": "Ce que couvrent les notebooks",
+        "notes": [
+          {
+            "title": "L’alignement des cartes",
+            "text": "La carte est plus petite que l’image. Un simple redimensionnement peut décaler une activation. J’ai utilisé le centre du champ récepteur pour aligner la carte avant de comparer les masques."
+          }
+        ],
+        "evidence": "L’index des notebooks indique les exemples, les données utilisées et les sections correspondantes de l’article.",
+        "links": [
+          {
+            "label": "Article original",
+            "url": "https://openaccess.thecvf.com/content_cvpr_2017/html/Bau_Network_Dissection_Quantifying_CVPR_2017_paper.html"
+          }
+        ]
+      }
+    },
+    "12": {
+      "metric": "Erreur de diarisation réduite de 4,3 points sur AMI par rapport à ma référence",
+      "type": "Machine learning audio",
+      "category": "Personnel",
+      "services": "Python, Whisper et pyannote",
+      "linkText": "Voir le dépôt",
+      "role": "Projet individuel",
+      "description": "J’ai étudié qui parle à quel moment dans des enregistrements de réunions et utilisé Whisper pour la transcription.",
+      "problem": "Ma première méthode attribuait la parole à une seule personne à la fois. Sur le jeu de test AMI, la majorité des paroles manquées venait des passages où deux personnes parlaient en même temps.",
+      "approach": "J’ai d’abord regroupé des représentations vocales par clustering. Pyannote repère les chevauchements, puis ma méthode y attribue un second locuteur. J’ai ajusté les paramètres sur le jeu de développement et évalué la méthode sur 16 autres réunions.",
+      "result": "L’erreur de diarisation est passée de 30,4 % à 26,1 % après la prise en charge des chevauchements. Le modèle préentraîné pyannote a obtenu 17,1 % sur le même jeu de test. L’évaluation des transcriptions attribuées aux locuteurs est en cours.",
+      "architecture": [
+        "Détection de parole et représentations vocales",
+        "Clustering agglomératif",
+        "Détection des chevauchements"
+      ],
+      "caseStudy": {
+        "status": "Évaluation de la diarisation disponible",
+        "caption": "Répartition des erreurs de diarisation sur le jeu de test AMI.",
+        "imageAlt": "Graphique comparant 17,1 % d’erreur pour pyannote, 30,4 % pour le clustering et 26,1 % après traitement des chevauchements",
+        "workHeading": "Quand deux personnes parlent en même temps",
+        "resultHeading": "Résultats sur AMI",
+        "notes": [
+          {
+            "title": "La répartition des erreurs",
+            "text": "L’ajout d’un second locuteur récupère une partie des paroles manquées et augmente les erreurs d’attribution. Le graphique montre ces deux effets."
+          }
+        ],
+        "evidence": "Le dépôt décrit les paramètres d’évaluation et contient les scripts et les résultats par réunion.",
+        "links": [
+          {
+            "label": "Détails de l’évaluation",
+            "url": "https://github.com/Aer-3888/TourDeParole/blob/main/docs/details.md"
+          }
+        ]
+      }
+    },
     "01": {
-      "metric": "En ligne sur iOS + Android · 1 425+ ventes",
+      "metric": "Plus de 2 000 clés vendues · iOS et Android",
       "type": "Développement mobile",
       "category": "Freelance",
       "services": "Flutter - Auth NFC - Filtrage DNS",
       "linkText": "Voir le site du projet",
       "role": "Ingénieur fondateur et responsable technique, Freelance",
-      "description": "Une application mobile qui aide à sortir du scroll compulsif. Elle bloque les applications distrayantes sur tout le téléphone, et on les débloque en approchant un tag NFC physique plutôt qu’en changeant un réglage. Je l’ai construite en Flutter pour iPhone et Android en dirigeant une petite équipe d’étudiants.",
-      "problem": "Les gens savent déjà qu’ils scrollent trop. Le souci, c’est que la plupart des bloqueurs sont à un tap d’être désactivés, donc dès que l’envie arrive, on cède. Il fallait que la barrière coûte quelque chose.",
-      "approach": "Nous avons associé un filtrage de contenu sur tout le téléphone à une clé physique. Pour ouvrir une application bloquée, on approche un tag NFC, et comme le tag ne peut pas être cloné, il n’y a aucun raccourci caché dans les réglages. Nous l’avons construite une seule fois en Flutter, donc iPhone et Android sont sortis d’une même base de code.",
-      "result": "Elle est sortie sur l’App Store et Google Play et s’est vendue à plus de 1 425 exemplaires. Le plus dur était de rester active en arrière-plan sur les téléphones qui ferment agressivement les applications, ce qu’elle fait maintenant de façon fiable. J’ai dirigé une équipe de trois personnes du premier croquis jusqu’à la sortie.",
-      "architecture": ["MethodChannels pour les ponts natifs", "Méthodologie Agile/Scrum", "Auth matérielle"]
+      "description": "Une application et une clé NFC physique pour bloquer les applications et sites choisis. J'ai dirigé le développement mobile dans une équipe de trois personnes.",
+      "problem": "Un bloqueur désactivable en un geste reste facile à contourner. Waiki ajoute une clé physique à scanner pour démarrer ou terminer une session.",
+      "approach": "J'ai développé l'application Flutter avec les intégrations natives de blocage et de NFC. Elle gère la vérification des scans, l'état local des sessions et la récupération quand le réseau est indisponible.",
+      "result": "L’app est sortie sur iOS et Android. En novembre 2026, Waiki indiquait avoir vendu plus de 2 000 clés. J’ai également corrigé les redémarrages du VPN Android et ajouté des tests de régression.",
+      "architecture": [
+        "Flutter et ponts natifs",
+        "Blocage local et réconciliation des sessions",
+        "Vérification NFC et récupération"
+      ]
     },
     "09": {
-      "metric": "Labo d’injection de prompt · red team puis blue team",
+      "metric": "Base RAG locale · labo de sécurité en cours",
       "type": "Sécurité IA",
       "category": "Personnel",
       "services": "Sécurité LLM - RAG - Python",
       "linkText": "Voir le dépôt",
       "role": "Projet solo",
-      "description": "Un labo de sécurité construit autour d’un assistant IA volontairement vulnérable qui répond à des questions sur des documents financiers. C’est une cible concrète pour apprendre à attaquer les applications de grands modèles de langage puis à les durcir.",
-      "problem": "Les applications LLM ouvrent un nouveau type de faille. Comme le modèle lit les instructions et les données d’un même souffle, une commande cachée dans un document ordinaire peut discrètement en prendre le contrôle. Je voulais voir ça de mes propres mains plutôt que juste en lire la théorie.",
-      "approach": "J’ai construit un petit assistant de recherche sur des documents financiers synthétiques en Python, puis j’ai attaqué mon propre travail par étapes. D’abord en red team pour faire fuiter des données et suivre des instructions cachées, ensuite j’ai ajouté des garde-fous en blue team, et enfin j’ai rejoué chaque attaque pour confirmer qu’elle échoue désormais, en reliant chaque constat à un référentiel de sécurité connu.",
-      "result": "Les mêmes injections qui passaient tout droit sont maintenant bloquées, chacune documentée avec son avant et son après. C’est devenu une manière reproductible de montrer exactement comment une application LLM casse et ce qui l’arrête vraiment.",
-      "architecture": ["Pipeline RAG local", "Red Team / Blue Team", "Constats reliés à un référentiel"]
+      "description": "Un assistant local sur des documents financiers synthétiques, construit pour étudier l'injection de prompt.",
+      "problem": "Je voulais suivre comment une instruction cachée dans un document pouvait parvenir au modèle lors de la recherche.",
+      "approach": "J'ai construit le pipeline d'ingestion et de réponse avec sentence-transformers, un index Chroma persistant et Ollama. FastAPI le relie à une interface de discussion Streamlit.",
+      "result": "Le pipeline RAG fonctionne en local et le corpus contient des instructions cachées. Les attaques contrôlées, les protections et les tests comparatifs sont les prochaines étapes.",
+      "architecture": [
+        "Pipeline RAG local",
+        "Red Team / Blue Team",
+        "Constats reliés à un référentiel"
+      ],
+      "caseStudy": {
+        "status": "Base implémentée · évaluation en cours",
+        "caption": "Illustration du laboratoire de sécurité.",
+        "workHeading": "Le pipeline local",
+        "resultHeading": "Où en est le projet",
+        "notes": [
+          {
+            "title": "Du document à la réponse",
+            "text": "Le backend calcule les embeddings, retrouve les passages pertinents et les transmet au modèle local. J'ai gardé un pipeline assez réduit pour examiner chaque étape."
+          },
+          {
+            "title": "Les prochains tests",
+            "text": "Je prévois de répéter les attaques, d'ajouter des protections puis de rejouer les attaques et les questions légitimes. La correspondance aux référentiels sert de premier catalogue de cas à examiner."
+          }
+        ],
+        "evidence": "Le document de périmètre distingue le pipeline fonctionnel des tests d'attaque et de défense prévus.",
+        "links": [
+          {
+            "label": "Périmètre et feuille de route",
+            "url": "https://github.com/Aer-3888/GardeFou/blob/main/docs/SCOPE.md"
+          }
+        ]
+      }
     },
     "03": {
       "metric": "mAP@50 0,90 · 85,8% de rappel",
@@ -54,37 +201,79 @@
       "services": "Vision par ordinateur - Python",
       "linkText": "Voir le dépôt",
       "role": "Projet solo",
-      "description": "Un projet de vision par ordinateur qui repère les maladies des plantes à partir de photos. Il met plusieurs modèles de reconnaissance d’images côte à côte, dont YOLO et Faster R-CNN, pour voir lequel tient la route sur de vraies images de terrain plutôt que sur des clichés propres de laboratoire.",
-      "problem": "Repérer tôt une maladie des cultures est difficile à l’œil dès qu’on regarde des champs entiers. Je voulais savoir à quel point les modèles de vision prêts à l’emploi s’en sortent avec les photos peu idéales qu’on obtient réellement en extérieur, avec une lumière étrange et des arrière-plans chargés.",
-      "approach": "J’ai entraîné et comparé les modèles sur des jeux de données publics de maladies des plantes, puis j’ai amélioré leur précision en augmentant les images d’entraînement pour imiter volontairement ces conditions de terrain.",
-      "result": "Faster R-CNN est arrivé en tête, retrouvant environ 86% des zones malades (85,8% de rappel, mAP@50 0,90). Cela a donné une réponse claire sur l’approche qui vaut la peine de sortir du notebook pour aller sur le terrain.",
-      "architecture": ["Pipeline d’apprentissage par transfert", "Analyse comparative multi-modèles", "Augmentation sur mesure"]
-    },
-    "10": {
-      "metric": "DQN",
-      "type": "Apprentissage par renforcement",
-      "category": "Personnel",
-      "services": "Apprentissage par renforcement - Rust - Réseaux de neurones",
-      "linkText": "Voir le dépôt",
-      "role": "Projet solo",
-      "description": "Un agent d’apprentissage par renforcement qui apprend tout seul à survivre dans une arène d’esquive façon Evades. Le Deep Q-Network tourne en Rust, avec un tableau de bord web en direct pour piloter et observer l’entraînement pendant qu’il se déroule.",
-      "problem": "Je voulais voir de l’intérieur le processus d’apprentissage. Comment une image du jeu devient une action, comment chaque bribe d’expérience ajuste le réseau, et comment l’agent s’améliore peu à peu pour rester en vie.",
-      "approach": "J’ai reconstruit le jeu d’esquive Evades sous forme d’un moteur Rust rapide, puis j’ai écrit le Deep Q-Network de zéro, son réseau de neurones, sa mémoire de rejeu et sa boucle d’entraînement. L’agent perçoit l’arène par une vision en lancer de rayons et s’entraîne sans affichage pour la vitesse, le tout piloté depuis un tableau de bord en direct.",
-      "result": "L’agent apprend à se faufiler seul à travers une foule d’ennemis en mouvement. À côté, un tableau de bord React et WebSockets me permet de lancer, régler et observer une session, avec des courbes de temps de survie et de perte qui se mettent à jour en direct.",
-      "architecture": ["DQN", "Entraînement parallèle sans affichage (Rayon)", "Tableau de bord en direct via WebSockets"]
+      "description": "Des expériences de classification et de détection de maladies des plantes sur PlantVillage et PlantDoc.",
+      "problem": "J'ai exploré deux tâches : identifier une maladie sur une image de feuille et localiser les feuilles malades dans une scène.",
+      "approach": "J'ai ajusté EfficientNet B7 pour la classification et entraîné YOLO et Faster R-CNN pour la détection. Le notebook couvre la préparation des données et des annotations, l'entraînement, l'évaluation et l'inférence sur des images ou vidéos.",
+      "result": "Faster R-CNN a atteint une mAP@50 de 0,90 et un rappel de 85,8 % sur PlantDoc après 15 epochs.",
+      "architecture": [
+        "Pipeline d’apprentissage par transfert",
+        "Analyse comparative multi-modèles",
+        "Augmentation sur mesure"
+      ],
+      "caseStudy": {
+        "status": "Étude sur jeux de données",
+        "caption": "Aperçu du projet de détection de maladies des plantes.",
+        "workHeading": "Entraîner les modèles",
+        "resultHeading": "Résultats sur PlantDoc",
+        "notes": [
+          {
+            "title": "Deux tâches différentes",
+            "text": "PlantVillage contient 38 classes de classification. PlantDoc fournit des boîtes englobantes pour 27 classes de détection. J'ai comparé les scores au sein de chaque tâche. Ces résultats viennent des jeux de données, sans évaluation d'un déploiement sur le terrain."
+          },
+          {
+            "title": "Contraintes d'entraînement",
+            "text": "Mon GPU limitait les entrées d'EfficientNet B7 à 224 par 224 pixels. Faster R-CNN réserve la classe zéro à l'arrière-plan, ce qui m'a aussi demandé d'adapter les labels."
+          }
+        ],
+        "evidence": "Le README donne les réglages des modèles et les métriques. Le notebook contient le pipeline et les exemples d'inférence.",
+        "links": [
+          {
+            "label": "Comparaison des modèles",
+            "url": "https://github.com/Aer-3888/Plant_detection#models"
+          }
+        ]
+      }
     },
     "04": {
-      "metric": "Cloudflare Workers + D1 · stats côté client",
+      "metric": "Application campus · emploi du temps, notes et services",
       "type": "Développement mobile",
       "category": "Personnel",
       "services": "Flutter - Cloudflare Workers - Base D1",
       "linkText": "Voir le code source",
       "role": "Équipe de 2",
-      "description": "Une application mobile pour les étudiants de l’INSA Rennes qui récupère tes notes depuis le portail de l’école et permet à une classe de mettre ses résultats en commun de façon anonyme, pour que chacun voie où il se situe.",
-      "problem": "Le portail ne montre jamais que tes propres notes. Impossible de savoir si un 12 sur 20 est au-dessus ou en dessous de la classe, et les étudiants voulaient ce repère sans exposer les notes de personne.",
-      "approach": "Nous avons construit une application qui lit tes notes depuis le portail et les met en commun avec le reste de la classe. Les moyennes et les classements sont calculés sur ton propre téléphone, donc le serveur ne détient jamais rien qui puisse identifier une personne.",
-      "result": "L’application te montre d’un coup d’œil comment tes notes se situent par rapport au reste de la classe, et chaque envoi reste anonyme.",
-      "architecture": ["Riverpod (gestion d’état)", "Edge Computing (serverless)", "Architecture orientée fonctionnalités"]
+      "description": "Une application Flutter pour les étudiants de l'INSA Rennes, avec emploi du temps, notes, carte et services du campus.",
+      "problem": "Les informations du campus étaient dispersées entre plusieurs services. Nous voulions consulter le prochain cours, trouver sa salle et lire nos notes dans une seule application.",
+      "approach": "J’ai développé l’API TypeScript sur Cloudflare Workers et D1 et travaillé à deux sur l’app Flutter. L’emploi du temps permet de retrouver les salles sur la carte. La connexion au module de notes passe par le service CAS de l’INSA.",
+      "result": "Des étudiants de l’INSA Rennes utilisent l’app, disponible sous forme d’APK Android signé. Elle regroupe aussi les associations, la laverie, la météo et une comparaison facultative des moyennes par matière avec la promotion.",
+      "architecture": [
+        "Riverpod (gestion d’état)",
+        "Edge Computing (serverless)",
+        "Architecture orientée fonctionnalités"
+      ],
+      "caseStudy": {
+        "status": "APK Android disponible",
+        "caption": "L'emploi du temps hebdomadaire, l'accueil du jour et la carte du campus.",
+        "imageAlt": "Captures de Campus Hub avec l'emploi du temps hebdomadaire, les cours et services du jour, et la carte du campus",
+        "workHeading": "Réunir les services",
+        "resultHeading": "Disponible sur Android",
+        "notes": [
+          {
+            "title": "Notes et confidentialité",
+            "text": "Les identifiants restent chiffrés sur l'appareil et sont envoyés au CAS de l'INSA. Les notes sont en cache local. La comparaison demande le consentement avant d'envoyer les moyennes par matière, le département, le semestre et l'année universitaire au serveur du projet. Elle n'envoie ni nom ni numéro étudiant."
+          },
+          {
+            "title": "Publier les versions",
+            "text": "L’API valide et agrège les notes reçues dans D1. Codeberg héberge le dépôt principal. Un miroir GitHub lance les vérifications et publie les APK Android signés à partir des tags de version."
+          }
+        ],
+        "evidence": "Le README Codeberg contient les captures et explique les modules, les échanges de données et les versions Android.",
+        "links": [
+          {
+            "label": "Versions Android",
+            "url": "https://github.com/Aer-3888/Notes_insa/releases/latest"
+          }
+        ]
+      }
     },
     "05": {
       "metric": "Recherche sémantique de bureau · SBERT + CLIP",
@@ -93,50 +282,135 @@
       "services": "C# / .NET 10 - Avalonia - Recherche sémantique",
       "linkText": "Projet personnel",
       "role": "Projet solo",
-      "description": "Une application de bureau, construite en C# et .NET, qui cherche dans tes fichiers texte et image par le sens plutôt que par le nom exact. Demande ce dont tu te souviens à propos d’un fichier et elle le retrouve, jusqu’à faire remonter une photo à partir d’une description écrite.",
-      "problem": "Retrouver un fichier revient d’habitude à se rappeler son nom exact ou le dossier où on l’a enfoui. Je voulais chercher comme on décrirait quelque chose à un ami, par ce que c’est plutôt que par son nom.",
-      "approach": "J’ai bâti l’application autour de modèles qui lisent réellement le contenu de tes fichiers, pour que la recherche en langage courant marche à la fois sur le texte et sur les images. En chemin, j’ai comparé plusieurs modèles de texte et d’image pour trouver le meilleur compromis entre précision et rapidité.",
-      "result": "Elle retrouve les fichiers par le sens dans un dossier, et derrière se trouve une comparaison claire des modèles que j’ai testés pour décider lesquels méritaient leur place.",
-      "architecture": ["Plongements vectoriels", "Recherche cross-modale", "Bureau MVVM"]
+      "description": "Un prototype de bureau pour retrouver des fichiers texte et image à partir d'une description de leur contenu.",
+      "problem": "Je voulais retrouver mes fichiers même quand j'avais oublié leur nom ou leur dossier.",
+      "approach": "J'ai développé l'interface en C# et Avalonia, avec SBERT pour le texte et CLIP pour les images. J'ai comparé les modèles selon la pertinence et la rapidité des résultats.",
+      "result": "",
+      "architecture": ["Plongements vectoriels", "Recherche cross-modale", "Bureau MVVM"],
+      "caseStudy": {
+        "status": "Prototype · sans démo publique",
+        "workHeading": "Chercher dans le contenu",
+        "resultHeading": "",
+        "notes": [
+          {
+            "title": "Dans le prototype",
+            "text": "L'application .NET utilise MVVM. Le texte et les images utilisent leurs modèles d'embeddings respectifs pour comparer une requête au contenu des fichiers."
+          }
+        ],
+        "evidence": "Le prototype n'a pas encore de dépôt public ni de démo téléchargeable.",
+        "links": []
+      }
     },
     "02": {
-      "metric": "Suivi permanent · check-ins infalsifiables",
+      "metric": "Minuteur de sécurité · GPS et SMS authentifié",
       "type": "Sécurité mobile",
       "category": "Personnel",
       "services": "Android - Géolocalisation - Sécurité",
       "linkText": "Voir le dépôt",
       "role": "Projet solo",
-      "description": "Une application de sécurité Android native pour marcher seul. Elle continue de suivre ta position même quand le téléphone tente de la couper pour économiser la batterie, et elle signe chaque check-in pour que personne ne puisse en falsifier un.",
-      "problem": "Une application de sécurité ne vaut la peine que si elle ne s’arrête jamais en silence. Le hic, c’est que les téléphones sont faits pour couper les applications en arrière-plan dès qu’ils veulent économiser l’énergie, c’est-à-dire précisément quand on en aurait besoin.",
-      "approach": "J’ai construit le suivi comme un service que le système a du mal à couper, pour qu’il survive aux modes basse consommation et aux redémarrages. Chaque message de sécurité est signé cryptographiquement, et l’application peut te pointer présent toute seule quand elle détecte une balise Bluetooth de confiance à proximité.",
-      "result": "Elle maintient une trace fiable à travers les conditions mêmes qui cassent d’habitude ce genre d’applications : redémarrages, économiseurs de batterie et limites d’arrière-plan. La fiabilité était tout l’enjeu, c’est donc là qu’est passé l’effort.",
-      "architecture": ["Architecture Android native", "Géolocalisation sécurisée", "Services d’arrière-plan résilients"]
+      "description": "Un minuteur Android qui envoie votre dernière position connue à un contact si vous ne confirmez pas votre arrivée.",
+      "problem": "Je voulais que le minuteur continue à fonctionner avec l'écran éteint.",
+      "approach": "J'ai développé un service Kotlin au premier plan avec le fournisseur de localisation Android et l'envoi de SMS. On choisit un contact et une durée de 5 à 60 minutes. Confirmer son arrivée annule la session.",
+      "result": "À la fin du minuteur, le service envoie les coordonnées disponibles par SMS. Il lui faut les permissions de localisation et de SMS, ainsi qu'une dernière position connue.",
+      "architecture": [
+        "Architecture Android native",
+        "Géolocalisation sécurisée",
+        "Services d’arrière-plan résilients"
+      ],
+      "caseStudy": {
+        "status": "Prototype Android",
+        "caption": "Écrans de l'application SafeWalk.",
+        "workHeading": "Fonctionner écran éteint",
+        "resultHeading": "Envoyer l'alerte",
+        "notes": [
+          {
+            "title": "Reprise du service",
+            "text": "Le service utilise START_STICKY pour permettre sa reprise dans certaines conditions. La récupération après un redémarrage de l'appareil ou sous toutes les restrictions de batterie n'est pas établie."
+          },
+          {
+            "title": "Authentification du message",
+            "text": "Android Keystore conserve la clé HMAC-SHA256 liée à l'appareil. L'alerte inclut une valeur d'authentification et utilise un SMS multipartie. La livraison et la vérification par le destinataire restent deux sujets distincts."
+          }
+        ],
+        "evidence": "Le dépôt contient le minuteur, le service au premier plan, la localisation et l'envoi de SMS.",
+        "links": [
+          {
+            "label": "Présentation de l'implémentation",
+            "url": "https://github.com/Aer-3888/SafeWalk#how-it-works"
+          }
+        ]
+      }
     },
     "06": {
-      "metric": "~2-3h/semaine de saisie manuelle, automatisées",
+      "metric": "Synchronisation comptable · suggestions de codes locales",
       "type": "Outil d’automatisation",
       "category": "Personnel",
       "services": "C++ - Tableau de bord - Automatisation",
       "linkText": "Projet à source fermée",
       "role": "Projet solo",
-      "description": "Un outil de bureau qui garde les écritures comptables synchronisées entre Google Sheets et Sage 50, et classe chacune sous le bon code tout seul. Un modèle d’IA local intervient pour les écritures délicates qu’aucune règle simple ne couvre.",
-      "problem": "En tant que trésorier de la junior-entreprise de mon école, je retapais chaque semaine les écritures à la main entre Google Sheets et le logiciel comptable. C’était lent, et un seul code erroné suffisait à fausser les comptes.",
-      "approach": "J’ai construit un petit outil qui déplace automatiquement les écritures entre les deux systèmes et attribue un code à chacune. Là où une règle claire s’arrête, un modèle d’IA local lit l’écriture et suggère où elle va, pour que je ne tranche que sur les cas particuliers.",
-      "result": "Quelques heures de ressaisie hebdomadaire se sont réduites à un seul clic, avec bien moins d’erreurs et un contrôle qui signale tout ce qui semble anormal avant l’enregistrement.",
-      "architecture": ["Modulaire (architecture cœur/réseau)", "Mappage piloté par la logique", "Authentification OAuth2"]
+      "description": "Un outil privé en C++ et Qt qui vérifie les écritures comptables et les transfère entre Google Sheets et Sage 50.",
+      "problem": "Comme comptable chez Ouest INSA, je passais du temps à recopier les écritures dans Sage 50 et à vérifier leurs codes.",
+      "approach": "J'ai développé l'intégration aux API Google, les contrôles de pièces et le classement comptable. Un modèle Ollama local suggère des codes pour les écritures ambiguës, qui restent à vérifier.",
+      "result": "J'estime qu'il me fait gagner 2 à 3 heures de saisie manuelle par semaine.",
+      "architecture": [
+        "Modulaire (architecture cœur/réseau)",
+        "Mappage piloté par la logique",
+        "Authentification OAuth2"
+      ],
+      "caseStudy": {
+        "status": "Projet privé",
+        "caption": "Visuel de l'outil comptable.",
+        "workHeading": "Automatiser les transferts",
+        "resultHeading": "Temps gagné",
+        "notes": [
+          {
+            "title": "Vérifier les écritures",
+            "text": "Le cœur C++ sépare les règles métier de l'authentification Google, des appels API et de l'interface Qt. Il gère la lecture des écritures, la validation des pièces, le classement et l'export Sage."
+          },
+          {
+            "title": "Revoir les suggestions",
+            "text": "Le modèle local aide sur les écritures que les règles ne couvrent pas. Ses suggestions demandent une vérification. Le gain de temps est mon estimation sur mon propre travail, sans benchmark chronométré publié."
+          }
+        ],
+        "evidence": "Le code reste privé et il n'y a pas de démo publique exécutable.",
+        "links": []
+      }
     },
     "07": {
-      "metric": "12k enregistrements · prix/m² +27% après COVID",
+      "metric": "12k lignes d'indicateurs · prix/m² +27% entre périodes",
       "type": "Analyse de données",
       "category": "Personnel",
       "services": "Analyse exploratoire - Python - Visualisation de données",
       "linkText": "Voir le dépôt",
       "role": "Projet solo",
-      "description": "Une étude de dix ans de ventes immobilières françaises dans la région Pays de la Loire, environ 12 000 transactions, pour comprendre ce que le COVID a vraiment fait aux prix sur cinq secteurs.",
-      "problem": "Le COVID est tombé en plein milieu de la décennie que je regardais, ce qui rendait difficile de distinguer son effet réel sur les prix des tendances qui étaient déjà en cours.",
-      "approach": "J’ai nettoyé les transactions et les ai réparties en avant, pendant et après COVID, puis j’ai cartographié les écarts secteur par secteur pour que les tendances se voient plutôt que de se lire seulement dans un tableau.",
-      "result": "Le prix au mètre carré a grimpé de 27% après le COVID alors que le nombre de ventes bougeait à peine, et les cartes ont montré clairement que certains secteurs portaient bien plus de cette hausse que d’autres.",
-      "architecture": ["Analyse exploratoire (EDA)", "Analyse comparative par période", "Cartographie choroplèthe interactive"]
+      "description": "Une analyse des prix immobiliers réalisée en 2024, avec les données des Pays de la Loire de 2014 à 2023.",
+      "problem": "J'ai examiné l'évolution des prix dans la région avant, pendant et après la période COVID.",
+      "approach": "J'ai réuni les fichiers annuels d'indicateurs des cinq départements et vérifié les valeurs manquantes, doublons et valeurs aberrantes. Pandas sert à l'analyse, Matplotlib et Seaborn aux graphiques, et Folium aux cartes.",
+      "result": "Le prix moyen au mètre carré a augmenté d'environ 27 % entre la période de 2014 à 2019 et celle de 2022 à 2023.",
+      "architecture": [
+        "Analyse exploratoire (EDA)",
+        "Analyse comparative par période",
+        "Cartographie choroplèthe interactive"
+      ],
+      "caseStudy": {
+        "status": "Étude descriptive de données",
+        "caption": "Aperçu de l'analyse des indicateurs immobiliers.",
+        "workHeading": "Préparer les données",
+        "resultHeading": "Évolution des prix",
+        "notes": [
+          {
+            "title": "Lire les chiffres",
+            "text": "Le sous-ensemble régional contient environ 12 000 lignes d'indicateurs annuels par commune, dont les prix et le nombre de transactions. Chaque ligne est une observation agrégée. La comparaison des trois périodes décrit une évolution et n'isole pas l'effet du COVID des autres facteurs du marché."
+          }
+        ],
+        "evidence": "Le notebook et le README documentent le nettoyage et les périodes, avec un lien vers le jeu de données public.",
+        "links": [
+          {
+            "label": "Notebook d'analyse",
+            "url": "https://github.com/Aer-3888/EDA_Housing/blob/main/EDA_Immobillier_france_covid.ipynb"
+          }
+        ]
+      }
     },
     "08": {
       "metric": "Interface spatiale pilotée par le scroll",
@@ -145,11 +419,54 @@
       "services": "Front End - Animation - React",
       "linkText": "Voir le code source",
       "role": "Projet solo",
-      "description": "Le site que tu es en train de lire. J’ai traité mon propre portfolio comme un projet front-end à part entière, bâti autour d’un mouvement piloté par le scroll plutôt qu’une simple liste de liens.",
-      "problem": "La plupart des portfolios de développeurs se ressemblent et ne font que lister des outils. Je voulais que le mien montre ce que je sais réellement construire côté front, pas seulement le prétendre.",
-      "approach": "J’ai conçu le site pour que les projets bougent avec le scroll et donnent une impression de profondeur, tout en le gardant rapide à charger, agréable sur téléphone et calme pour ceux qui préfèrent le mouvement réduit.",
-      "result": "Un site rapide et responsive où le mouvement porte le récit sur ordinateur et laisse place à une mise en page épurée sur mobile.",
-      "architecture": ["Orienté composants (principes atomiques)", "Orienté fonctionnalités (structure de pages modulaire)"]
+      "description": "Le site que vous parcourez, développé en React avec des projets et une galerie photo en français et en anglais.",
+      "problem": "Je voulais montrer mes réalisations et donner un accès simple au code, au CV et à la page contact.",
+      "approach": "J'ai utilisé React et Tailwind pour les pages, avec Framer Motion et Lenis pour la transition du téléphone du portrait vers Waiki au scroll.",
+      "result": "Chaque projet a son URL. Les petits écrans et le mouvement réduit utilisent une version simplifiée. Les tests couvrent les routes, les langues et les interactions.",
+      "architecture": [
+        "Orienté composants (principes atomiques)",
+        "Orienté fonctionnalités (structure de pages modulaire)"
+      ],
+      "caseStudy": {
+        "status": "Site fonctionnel",
+        "caption": "Du téléphone de l'accueil au projet Waiki, enregistré en octobre 2026.",
+        "imageAlt": "Accueil du portfolio et transition au scroll du téléphone de Théo Phan vers le projet Waiki",
+        "workHeading": "Développer le site",
+        "resultHeading": "Se repérer dans le portfolio",
+        "notes": [
+          {
+            "title": "La transition du téléphone",
+            "text": "Sur grand écran, le téléphone du portrait devient la première image Waiki au scroll. La scène mesure les deux positions et met à jour les valeurs de mouvement sans rendu React à chaque frame. Elle est désactivée sur petit écran et avec mouvement réduit."
+          },
+          {
+            "title": "Français et anglais",
+            "text": "Les deux langues partagent la structure des pages, avec des liens et métadonnées canoniques localisés ainsi que des URL alternatives. Les projets utilisent la mise en page Lecture."
+          }
+        ],
+        "evidence": "Le code public contient les composants, la transition et les tests. La performance de chargement demande encore des mesures avec un appareil et un réseau précisés.",
+        "links": [
+          {
+            "label": "Code source et tests",
+            "url": "https://github.com/Aer-3888/portfolio"
+          }
+        ]
+      }
     }
+  },
+  "reading": {
+    "playPreview": "Lire l'animation",
+    "pausePreview": "Mettre en pause",
+    "navigation": "Navigation du projet",
+    "back": "Tous les projets",
+    "year": "Année",
+    "status": "État",
+    "work": "Ce que j'ai développé",
+    "notes": "Détails techniques",
+    "stack": "Technologies et outils",
+    "evidence": "Sources",
+    "privateEvidence": "Ce projet n'a pas de code public ni de démo téléchargeable.",
+    "contact": "Me contacter",
+    "imageAlt": "Aperçu de {{title}}",
+    "notFound": "Projet introuvable"
   }
 }

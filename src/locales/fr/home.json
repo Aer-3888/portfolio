@@ -1,10 +1,10 @@
 {
   "hero": {
-    "identity": "Étudiant en informatique à l’INSA Rennes. Je construis des applications mobiles et des modèles de vision par ordinateur.",
+    "identity": "J’étudie l’informatique à l’INSA Rennes. Je dirige le développement chez Waiki et je travaille sur des projets de vision par ordinateur.",
     "facts": [
       {
-        "label": "En ligne",
-        "value": "Waiki, sur iOS et Android, 1 425+ ventes"
+        "label": "Waiki",
+        "value": "Sur iOS et Android · plus de 2 000 clés vendues"
       },
       {
         "label": "Recherche",
@@ -20,99 +20,89 @@
     "ctaWork": "Voir les projets",
     "ctaCv": "Télécharger le CV"
   },
-  "status": {
-    "eyebrow": "Ma façon de travailler",
-    "headline": "J’aime comprendre pourquoi quelque chose casse, puis essayer de le faire fonctionner.",
-    "principles": [
-      {
-        "title": "Commencer par les pièces",
-        "text": "Il m’arrive de reconstruire ce qu’une librairie sait déjà faire, une fois, pour comprendre ce qui se passe dessous."
-      },
-      {
-        "title": "Tester dans le désordre",
-        "text": "Les vrais téléphones, les photos imparfaites et les mauvais réseaux sont là où commencent les problèmes utiles."
-      },
-      {
-        "title": "Garder les preuves",
-        "text": "Une démo qui fonctionne est un début. Je veux savoir ce qui a changé et si le correctif tient."
-      }
-    ]
-  },
   "experience": {
-    "eyebrow": "Comment j’en suis arrivé là",
-    "headline": "Un chemin, pas une liste à cocher.",
-    "intro": "Chaque étape a rendu la question suivante un peu plus ambitieuse, et un peu plus proche du monde physique.",
+    "headline": "Expérience et formation",
     "moments": [
       {
-        "year": "2023",
-        "title": "IUT Nantes",
-        "detail": "Apprendre à faire tenir des applications."
-      },
-      {
-        "year": "2025",
-        "title": "FPT Telecom",
-        "detail": "Vision par ordinateur pour les défauts de fibre optique."
-      },
-      {
-        "year": "2025",
+        "year": "Depuis novembre 2025",
         "title": "Waiki",
-        "detail": "Une petite équipe, une clé physique et deux stores."
+        "detail": "Ingénieur fondateur et responsable technique. Je dirige une équipe de trois personnes et je développe l’application Flutter et l’API Go."
       },
       {
-        "year": "2026",
-        "title": "Sécurité et IA",
-        "detail": "CTF, injection de prompt et systèmes construits pour être testés."
+        "year": "Depuis juin 2026",
+        "title": "Gnut06",
+        "detail": "Développeur backend bénévole. J’ai ajouté la connexion Microsoft, corrigé l’association des comptes aux fournisseurs d’identité et écrit des tests fonctionnels pour l’application Symfony."
       },
       {
-        "year": "Aujourd’hui",
+        "year": "Avril à juin 2025",
+        "title": "FPT Telecom",
+        "detail": "Stage en machine learning à Hanoï. J’ai déployé un modèle de détection de défauts sur la fibre optique dans l’outil mobile des techniciens."
+      },
+      {
+        "year": "Octobre à novembre 2026",
+        "title": "Université de Linköping",
+        "detail": "Dans une équipe de six pour le défi ECIU, j’ai évalué U-Net et Cellpose à partir d’images annotées de microscopie cornéenne."
+      },
+      {
+        "year": "2025 à 2028",
         "title": "INSA Rennes",
-        "detail": "Informatique, sécurité et nouvelles questions."
+        "detail": "Diplôme d’ingénieur en informatique, spécialisation IA. Mon projet avec l’équipe LACODAM de l’IRISA porte sur ce que reconnaissent les réseaux convolutifs."
+      },
+      {
+        "year": "2023 à 2025",
+        "title": "IUT de Nantes",
+        "detail": "Deux années en BUT informatique, parcours réalisation d’applications, conception et validation."
       }
     ]
   },
   "projects": {
     "heading": "Projets sélectionnés",
-    "intro": "Quelques projets que j’ai réalisés et dont j’ai appris.",
-    "outro": "Il y a d’autres expériences, des outils utiles et des idées qui ont un peu dérapé.",
     "cta": "Voir tous les projets",
     "counter": " · {{current}} / {{total}}",
     "open": "Ouvrir {{title}}",
     "storyAria": "Ouvrir l’étude de cas {{title}}",
     "stories": {
-      "01": {
-        "question": "Et si la maîtrise de soi avait une forme physique ?",
-        "note": "J’ai mené trois étudiants d’une idée têtue jusqu’à un produit que les gens portent maintenant dans leur poche.",
-        "result": "En ligne sur iOS + Android · 1 425+ ventes"
-      },
-      "09": {
-        "question": "Un document pourrait-il détourner discrètement une IA ?",
-        "note": "Lire sur l’injection de prompt était trop confortable, alors j’ai construit un assistant vulnérable et je l’ai attaqué moi-même."
-      },
       "10": {
-        "question": "Qu’est-ce qu’un réseau de neurones me cache ?",
-        "note": "J’ai construit la boucle d’entraînement du DQN en Rust et j’ai regardé l’agent apprendre peu à peu à survivre."
+        "note": "J’ai écrit le jeu d’esquive et son agent en Rust. Un tableau de bord web permet de suivre l’entraînement en direct.",
+        "result": "Modèle entraîné disponible sur GitHub"
       },
-      "03": {
-        "question": "Un modèle peut-il gérer le désordre hors du labo ?",
-        "note": "J’ai comparé des modèles de vision sur des photos de plantes imparfaites pour trouver le point où un benchmark devient vraiment utile.",
-        "result": "mAP@50 0,90 · 85,8% de rappel"
+      "11": {
+        "note": "Pour mon projet avec l’IRISA, j’ai réimplémenté des étapes de Network Dissection pour observer à quoi réagissent les canaux d’AlexNet.",
+        "result": "Six notebooks publics"
+      },
+      "12": {
+        "note": "J’ai mesuré l’effet des prises de parole simultanées sur l’identification des locuteurs en réunion.",
+        "evidence": {
+          "value": "4,3 pts",
+          "label": "d’erreur de diarisation en moins sur AMI par rapport à ma méthode de référence"
+        }
+      },
+      "01": {
+        "note": "J’ai dirigé le développement de l’app Flutter. Elle bloque les applications et sites choisis, et une clé NFC permet de démarrer ou de terminer une session.",
+        "evidence": {
+          "value": "2 000+",
+          "label": "clés vendues au 25 novembre 2026"
+        }
       }
     }
   },
   "hobbies": {
     "heading": "Photographie",
-    "body": "La photographie me fait ralentir et remarquer la géométrie, la lumière et le seul détail qui change le cadre. C’est l’opposé du débogage, et pourtant un peu la même compétence.",
+    "body": "Deux photos prises à Budapest. La galerie indique les dates, les lieux et les réglages de prise de vue.",
     "viewPhotos": "Voir plus de photos",
     "galleryAria": "Ouvrir la galerie photo",
-    "alt1": "Une photographie du journal visuel de Théo",
-    "alt2": "Un paysage urbain au coucher du soleil photographié par Théo",
+    "alt1": "Un bâtiment éclairé sur les quais du Danube la nuit, son reflet étiré sur l’eau",
+    "alt2": "Le toit de tuiles à motifs de l’église Matthias à Budapest, avec un pinacle de pierre blanche au premier plan",
     "alt3": "Une scène culturelle photographiée par Théo"
   },
   "footer": {
     "location": "Rennes, France",
     "availability": "Stage d’été 2027",
-    "role": "Ingénierie info @ INSA Rennes",
-    "backToTop": "Retour en haut"
+    "role": "Informatique à l’INSA Rennes",
+    "backToTop": "Retour en haut",
+    "contactHeading": "Stage d’été 2027",
+    "contactBody": "Je suis disponible à temps plein de juin à août 2027 pour un stage en développement logiciel ou en machine learning appliqué.",
+    "socialAria": "Liens sociaux"
   },
   "gallery": {
     "counter": "Journal visuel · {{index}} sur {{total}}"

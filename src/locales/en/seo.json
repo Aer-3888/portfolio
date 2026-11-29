@@ -1,11 +1,15 @@
 {
   "home": {
     "title": "Théo Phan | Computer science student, INSA Rennes",
-    "description": "Théo Phan is a computer-science engineer working across AI, mobile, security, and hardware, on problems that leave the screen."
+    "description": "Théo Phan studies computer science at INSA Rennes, leads development at Waiki and works on computer vision and machine learning projects."
   },
   "projects": {
     "title": "Projects | Théo Phan",
-    "description": "Selected projects by Théo Phan across mobile, AI, computer vision, security, and web development."
+    "description": "Projects by Théo Phan in mobile development, computer vision, audio and reinforcement learning."
+  },
+  "waiki": {
+    "title": "Waiki | Mobile & NFC case study | Théo Phan",
+    "description": "How Théo Phan led a three-person team to ship Waiki's Flutter app on iOS and Android: NFC authentication, native integration, offline state, and the Waiki+ expansion."
   },
   "contact": {
     "title": "Contact | Théo Phan",
@@ -13,7 +17,7 @@
   },
   "gallery": {
     "title": "Photography | Théo Phan",
-    "description": "Photographs by Théo Phan, twenty-five frames in a deliberate order, with the camera settings behind each one."
+    "description": "Photographs by Théo Phan, with locations, dates and camera settings."
   },
   "photo": {
     "title": "{{place}} | Photography | Théo Phan",

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import useProjects from "../../../hooks/useProjects";
 
-const STORY_IDS = ["01", "09", "10", "03"];
+const STORY_IDS = ["01", "12", "10", "11"];
 
 export default function useStories() {
   const { t } = useTranslation("home");

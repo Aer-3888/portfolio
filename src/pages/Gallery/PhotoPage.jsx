@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import PageNav from "../../components/layout/PageNav";
 import PageTransition from "../../components/layout/PageTransition";
 import useSeo from "../../hooks/useSeo";
-import { getLangFromPath } from "../../i18n/localizePath";
+import { getLangFromPath, localizePath } from "../../i18n/localizePath";
 import { galleryPhotos, findPhotoBySlug, photoNeighbours, formatCaptureDate } from "./galleryPhotos";
 
 // A real route, not a lightbox, so there is no focus trap or scroll lock here.
@@ -11,6 +11,8 @@ import { galleryPhotos, findPhotoBySlug, photoNeighbours, formatCaptureDate } fr
 export default function PhotoPage() {
   const { slug } = useParams();
   const location = useLocation();
+  const lang = getLangFromPath(location.pathname);
+  const to = (path) => localizePath(path, lang);
   const { t, i18n } = useTranslation("gallery");
   const { t: tSeo } = useTranslation("seo");
 
@@ -24,11 +26,11 @@ export default function PhotoPage() {
       ? tSeo("photo.description", { place: photo.place, date })
       : tSeo("gallery.description"),
     path: photo ? `/gallery/${photo.slug}` : "/gallery",
-    lang: getLangFromPath(location.pathname),
+    lang,
     image: photo?.src.full,
   });
 
-  if (!photo) return <Navigate to="/gallery" replace />;
+  if (!photo) return <Navigate to={to("/gallery")} replace />;
 
   const { exif } = photo;
   const technical = [
@@ -75,7 +77,7 @@ export default function PhotoPage() {
           <span className="flex-1">
             {prev && (
               <Link
-                to={`/gallery/${prev.slug}`}
+                to={to(`/gallery/${prev.slug}`)}
                 className="text-ground/50 transition-colors hover:text-ground"
               >
                 {t("photo.prev")}
@@ -84,7 +86,7 @@ export default function PhotoPage() {
           </span>
           {/* The slug travels back so GalleryPage can restore the scroll. */}
           <Link
-            to="/gallery"
+            to={to("/gallery")}
             state={{ scrollTo: photo.slug }}
             className="flex-1 text-center text-ground/50 transition-colors hover:text-ground"
           >
@@ -93,7 +95,7 @@ export default function PhotoPage() {
           <span className="flex-1 text-right">
             {next && (
               <Link
-                to={`/gallery/${next.slug}`}
+                to={to(`/gallery/${next.slug}`)}
                 className="text-ground/50 transition-colors hover:text-ground"
               >
                 {t("photo.next")}

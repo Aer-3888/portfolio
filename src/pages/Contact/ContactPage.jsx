@@ -118,12 +118,7 @@ export default function ContactPage() {
           <h1 className="font-serif text-[clamp(4.7rem,10vw,10rem)] leading-[0.76] tracking-[-0.045em]">
             <span className="block overflow-hidden pb-[0.08em]">
               <motion.span variants={lineReveal} className="block">
-                {t("headlineLine1")}
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden pb-[0.08em]">
-              <motion.span variants={lineReveal} className="block">
-                {t("headlineLine2")}
+                {t("heading")}
               </motion.span>
             </span>
           </h1>
@@ -135,13 +130,9 @@ export default function ContactPage() {
         >
           <motion.section
             variants={riseIn}
-            className="flex flex-col justify-between py-14 md:col-span-7 md:min-h-[34rem] md:py-20 md:pr-12 lg:pr-20"
+            className="flex flex-col justify-center py-14 md:col-span-7 md:py-20 md:pr-12 lg:pr-20"
           >
-            <p className="max-w-md text-sm leading-relaxed text-ink/55 md:text-base">
-              {t("intro")}
-            </p>
-
-            <div className="mt-20 md:mt-24">
+            <div>
               <a
                 href={`mailto:${EMAIL}`}
                 className="inline-block break-all text-[clamp(1.35rem,3.2vw,3.8rem)] leading-tight tracking-[-0.035em] text-ink transition-colors hover:text-accent-deep"
@@ -192,12 +183,9 @@ export default function ContactPage() {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex cursor-pointer items-center gap-2 text-ink transition-colors hover:text-accent-deep"
+                className="text-link inline-flex min-h-11 items-center text-ink"
               >
                 {social.label}
-                <span className="transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                  ↗
-                </span>
               </a>
             ))}
           </nav>

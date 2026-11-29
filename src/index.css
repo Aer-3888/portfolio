@@ -100,6 +100,11 @@ body {
   min-height: 100%;
 }
 
+/* Section links land below the persistent navigation. */
+:where(#projects, #about, #experience, #hobbies, #contact) {
+  scroll-margin-top: 7rem;
+}
+
 .walden {
   background-color: var(--color-ground);
   color: var(--color-ink);
@@ -119,6 +124,20 @@ li,
 figcaption,
 blockquote {
   text-wrap: pretty;
+}
+
+@utility text-link {
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-rule-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 150ms, text-decoration-color 150ms;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-accent-deep);
+    text-decoration-color: currentColor;
+  }
 }
 
 /* Legacy print effect used by older pages. */

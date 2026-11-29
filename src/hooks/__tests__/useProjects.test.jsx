@@ -20,7 +20,7 @@ describe("useProjects", () => {
     const { result } = renderHook(() => useProjects(), {
       wrapper: ({ children }) => <TestProviders>{children}</TestProviders>,
     });
-    expect(result.current).toHaveLength(10);
+    expect(result.current).toHaveLength(12);
     expect(result.current[0].id).toBe("01");
   });
 });

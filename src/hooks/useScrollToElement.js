@@ -10,11 +10,12 @@ export default function useScrollToElement() {
   const lenisRef = useContext(ScrollContext);
 
   return useCallback(
-    (el, { offset = 0 } = {}) => {
+    (el, { offset = 0, behavior = "auto" } = {}) => {
       if (!el) return;
       const lenis = lenisRef?.current;
-      if (lenis) lenis.scrollTo(el, { offset });
-      else el.scrollIntoView({ block: "start" });
+      const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      if (lenis) lenis.scrollTo(el, { offset, ...(reduced ? { immediate: true } : {}) });
+      else el.scrollIntoView({ block: "start", behavior: reduced ? "auto" : behavior });
     },
     [lenisRef]
   );

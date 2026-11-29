@@ -1,11 +1,15 @@
 {
   "home": {
     "title": "Théo Phan | Étudiant en informatique, INSA Rennes",
-    "description": "Théo Phan est un ingénieur en informatique qui travaille en IA, mobile, sécurité et matériel, sur des problèmes qui sortent de l’écran."
+    "description": "Théo Phan étudie l’informatique à l’INSA Rennes, dirige le développement chez Waiki et travaille sur des projets de vision par ordinateur et d’apprentissage automatique."
   },
   "projects": {
     "title": "Projets | Théo Phan",
-    "description": "Une sélection de projets de Théo Phan en mobile, IA, vision par ordinateur, sécurité et développement web."
+    "description": "Projets de Théo Phan en développement mobile, vision par ordinateur, audio et apprentissage par renforcement."
+  },
+  "waiki": {
+    "title": "Waiki | Étude de cas mobile et NFC | Théo Phan",
+    "description": "Le développement de Waiki par Théo Phan et une équipe de trois : application Flutter iOS et Android, authentification NFC, intégrations natives, état hors ligne et extension Waiki+."
   },
   "contact": {
     "title": "Contact | Théo Phan",
@@ -13,7 +17,7 @@
   },
   "gallery": {
     "title": "Photographie | Théo Phan",
-    "description": "Les photographies de Théo Phan, vingt-cinq images dans un ordre choisi, avec les réglages qui les ont faites."
+    "description": "Photographies de Théo Phan, avec les lieux, les dates et les réglages de prise de vue."
   },
   "photo": {
     "title": "{{place}} | Photographie | Théo Phan",

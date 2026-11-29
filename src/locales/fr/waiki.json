@@ -1,0 +1,60 @@
+{
+  "caseStudy": {
+    "summary": "Waiki associe une application à une clé NFC physique pour bloquer les applications distrayantes. J'ai dirigé le développement iOS et Android dans une équipe de trois personnes.",
+    "scope": "Flutter · Kotlin · Swift · NFC",
+    "roleTitle": "Ce que j'ai développé",
+    "role": "J'ai travaillé sur l'application Flutter, les intégrations natives, la vérification NFC et l'état des sessions. J'ai coordonné le développement avec Aurélien Foucher et Lohan Boeglin et pris en charge les publications.",
+    "product": "On choisit les applications à bloquer, on scanne la clé, puis on l'éloigne. Un nouveau scan termine la session. Des heures de fin programmées et un nombre limité de déblocages d'urgence permettent de retrouver l'accès sans la clé.",
+    "fixTitle": "Corriger le VPN Android",
+    "fixProblem": "Le VPN Android lisait le tunnel vide en boucle. Les redémarrages rapides posaient un autre problème : une ancienne tentative pouvait écraser ou arrêter la suivante.",
+    "fixAction": "J'ai rendu les lectures bloquantes pour que le tunnel attende les données. Des jetons de génération et un verrou de cycle de vie réservent les ressources partagées au démarrage courant. Les anciennes tentatives libèrent leurs propres ressources.",
+    "tests": "J'ai ajouté un test de surcharge DNS à 160 requêtes et des tests Android d'arrêt et redémarrage rapides. Ils vérifient que les threads du proxy et du tunnel sont libérés et que le dernier démarrage reste actif.",
+    "notes": "Détails techniques",
+    "platformTitle": "Flutter et blocage natif",
+    "platform": "Flutter partage l'interface, avec des MethodChannels vers Kotlin et Swift. Android utilise la détection de l'application au premier plan et un VPN local pour filtrer le DNS. iOS utilise Screen Time et DeviceActivity. Chaque plateforme a ses permissions et ses tests de cycle de vie.",
+    "nfcTitle": "Vérifier un scan",
+    "nfc": "Le code NFC natif transmet la réponse du tag à Flutter, qui envoie son identité, son compteur et sa valeur d'authentification à un service HTTP avant de mettre à jour la session. Les réponses invalides, erreurs réseau et tags illisibles ont chacun leur traitement.",
+    "nfcLimit": "Un parcours de secours permet de récupérer l'accès quand le réseau empêche la vérification, avec des garanties différentes d'une vérification en ligne.",
+    "nextTitle": "Waiki+",
+    "next": "Je développe aussi Waiki+, une application parentale en Expo avec une API Go. Elle utilise des contrats OpenAPI, PostgreSQL et Redis, avec un suivi Prometheus et des sauvegardes à un instant donné dans Cloudflare R2.",
+    "outcomeTitle": "Publié sur iOS et Android",
+    "outcome": "Plus de 2 000 clés physiques vendues en date de novembre 2026, selon les chiffres du projet.",
+    "contact": "Me contacter",
+    "screenshot": "L'écran d'accueil de l'application.",
+    "evidence": "Corrections Android et tests de régression, septembre 2026."
+  },
+  "navigation": {
+    "back": "Tous les projets",
+    "label": "Sections de l’étude de cas Waiki"
+  },
+  "links": {
+    "website": "Site du produit",
+    "ios": "App Store",
+    "android": "Google Play",
+    "guide": "Lire le guide d’utilisation"
+  },
+  "hero": {
+    "photoAlt": "La clé NFC Waiki en bois, photographiée sur une table",
+    "photoCaption": "Photo prise par moi.",
+    "facts": [
+      {
+        "label": "Mon rôle",
+        "value": "Ingénieur fondateur et responsable technique"
+      },
+      {
+        "label": "Équipe technique",
+        "value": "3 personnes"
+      },
+      {
+        "label": "Période",
+        "value": "Depuis 2025"
+      }
+    ]
+  },
+  "product": {
+    "screenAlt": "Écran d’accueil Waiki avec l’action de scan NFC, le profil de concentration, les modes continu et Pomodoro, et la navigation vers les règles, statistiques et profil"
+  },
+  "next": {
+    "status": "En développement"
+  }
+}
